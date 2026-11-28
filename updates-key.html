@@ -1,0 +1,19 @@
+<!-- EDIT THIS FILE ONLY. Plain HTML. Patterns are in README.md. -->
+<h1>Metric 2: Key</h1><p class="lead">Weight 0.30. Do the two songs use the same notes? Playing two clashing melodies together sounds like two people singing in different keys.</p>
+<h2>Why key carries the second-highest weight</h2>
+<p>Even with matching tempo and balanced bass, mismatched notes are the first thing a listener hears. Key does two jobs: it helps choose cut points where the chords agree, and it tells the renderer whether to pitch song B up or down by 1–2 semitones.</p>
+<h2>Step by step</h2>
+<ol><li><b>Keep only the notes.</b> In each frame, we keep spectral peaks between 65 and 2100 Hz that are over 4× their local median, so drum hits do not fool the detector.</li>
+<li><b>Fold into 12 notes (chroma).</b> <code>note = round(12·log2(f/440) + 69) mod 12</code> puts every octave of C in the same bin. Thousands of frequency bins become 12 numbers.</li>
+<li><b>Name the key.</b> Correlate the song's average chroma with 24 Krumhansl–Schmuckler major and minor templates. The best match is the label.</li>
+<li><b>Search for a pitch shift.</b> Rotate B's chroma one semitone at a time and correlate with A. Only shifts of ±2 semitones are allowed, each costs 0.03, and a shift is used only if it beats no shift by at least 0.10.</li>
+<li><b>Check the cut.</b> After the shift, compare A and B second by second at every candidate cut. The key score is half global match and half local match at the cut.</li></ol>
+<figure class="fig"><img src="figures/key_spectral_peak_picking.png" alt="Tonal peaks in one frame at the exit"><figcaption>Tonal peaks in one frame at the exit</figcaption></figure><figure class="fig"><img src="figures/key_spectrogram.png" alt="Chromagrams of both songs, with cut points"><figcaption>Chromagrams of both songs, with cut points</figcaption></figure><figure class="fig"><img src="figures/key_krumhansl_schmuckler.png" alt="Correlation with all 24 key templates"><figcaption>Correlation with all 24 key templates</figcaption></figure><figure class="fig"><img src="figures/key_circular_shift.png" alt="Circular shift search: +2 semitones wins"><figcaption>Circular shift search: +2 semitones wins</figcaption></figure>
+<h2>Worked example: São Paulo → We Found Love</h2>
+<table><tr><th>Step</th><th>Result</th></tr><tr><td>As recorded (0 semitones)</td><td>C major vs F♯ major share only 2 of 7 notes. Correlation 0.00.</td></tr><tr><td>Rotate B up +2</td><td>Correlation rises to 0.41.</td></tr><tr><td>Penalty 2 × 0.03</td><td>key_global = 0.35, which beats 0.00 by more than 0.10, so the shift is approved.</td></tr><tr><td>Blend with cut similarity (~0.41)</td><td>s_key = 0.38</td></tr><tr><td>Weighted</td><td>0.38 × 0.30 = <b>+0.11</b> of a possible 0.30</td></tr></table>
+<div class="callout"><b>Caveat we found.</b> The template match labels São Paulo C major with low confidence (r = 0.60), while published sources list C minor. That is why the system compares raw chroma and does not depend on key labels.</div>
+<h2>How the shift is rendered</h2>
+<p>Song B is resampled by <code>p = 2^(shift/12)</code> with ffmpeg's <code>asetrate</code>, which changes pitch like a record player. A WSOLA time-stretch (<code>atempo = stretch / p</code>) then restores the speed so the drums stay locked to song A.</p>
+<h2>Key also picks the cut</h2>
+<p>Structure supplies the menu of 8-bar phrase boundaries. Key then looks up the cross-similarity matrix at each exit/entry pair and favors spots where A's outgoing chords resemble B's incoming chords.</p>
+<figure class="fig"><img src="figures/output_weighted_grid_search.png" alt="Cross-similarity of A and B after the shift; ring marks the winning cut"><figcaption>Cross-similarity of A and B after the shift; ring marks the winning cut</figcaption></figure>

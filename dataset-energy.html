@@ -1,0 +1,10 @@
+<!-- EDIT THIS FILE ONLY. Plain HTML. Patterns are in README.md. -->
+<h2>Then, is this a good moment to switch?</h2>
+<p>With the fit decided, we choose where to cut. Loudness comes first. At the best exit and entry the songs differ by 7.3 dB, which is the biggest weakness in this pair. The long fade smooths the jump but cannot remove it.</p>
+<figure class="fig"><img src="figures/energy_sampling_framing.png" alt="RMS loudness of both songs in dB. Black lines are the cut points."><figcaption>RMS loudness of both songs in dB. Black lines are the cut points.</figcaption></figure>
+<p>To find section changes, we compare every 1 s block of each song with every other block. Repeated sections show up as bright blocks, which turns musical structure into an image.</p>
+<figure class="fig"><img src="figures/energy_self_similarity.png" alt="Self-similarity matrices. Black lines mark the chosen cut points."><figcaption>Self-similarity matrices. Black lines mark the chosen cut points.</figcaption></figure>
+<p>A checkerboard kernel scores high exactly where the music before a point is self-similar, the music after it is self-similar, and the two differ: a section change.</p>
+<figure class="fig"><img src="figures/energy_image_processing.png" alt="The 16×16 checkerboard kernel, flat and in 3D"><figcaption>The 16×16 checkerboard kernel, flat and in 3D</figcaption></figure>
+<p>Sliding that kernel along the diagonal gives a novelty curve whose peaks are section boundaries. São Paulo's exit at 3:29 is near a boundary (0.52). We Found Love's entry at 1:31 sits mid-section (0.05). With the loudness step, that is why this metric scores only 0.34.</p>
+<figure class="fig"><img src="figures/energy_image_processing_over_time.png" alt="Novelty curves. Triangles are section boundaries; black lines are the cuts."><figcaption>Novelty curves. Triangles are section boundaries; black lines are the cuts.</figcaption></figure>

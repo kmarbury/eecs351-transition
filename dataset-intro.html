@@ -1,0 +1,7 @@
+<!-- EDIT THIS FILE ONLY. Plain HTML. Patterns are in README.md. -->
+<h1>Dataset</h1><p class="lead">Our data is raw song files, and each plot below is one step in the story of a single transition: São Paulo → We Found Love.</p>
+<h2>The raw material</h2>
+<p>The input is the MP3 files of the songs themselves. There is no training set: the system measures each song directly. Each file is decoded to mono audio at 22,050 samples per second, one sample every 45 µs. That sets the highest frequency we can see at 11 kHz, and analysis steps forward 512 samples (23 ms) at a time.</p>
+<table><tr><th>Pair</th><th>Role</th></tr><tr><td>São Paulo → We Found Love</td><td>Main demo. Similar tempo, clashing keys.</td></tr><tr><td>Best Part → Nobody Gets Me</td><td>Same tempo, same key. Best score (0.85).</td></tr><tr><td>Break It Off → Getaway Car</td><td>Similar tempo, keys don't match (0.70).</td></tr><tr><td>Don't Start Now → Levitating</td><td>Synthetic test: 17% tempo gap, forces the bridge mode.</td></tr></table>
+<div class="todo"><b>Teammate section: Dataset details</b><ul><li>Add the artist and source for each MP3, and each song's length.</li><li>Confirm the analysis window. Our outline says last 20% of A and first 20% of B, but the code searches A's second half and B's first 45%.</li></ul></div>
+<p>The plots follow the order the system works: tempo, key, spectrum, energy and structure, then the finished transition.</p>

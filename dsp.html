@@ -1,0 +1,20 @@
+<!-- EDIT THIS FILE ONLY. Plain HTML. Patterns are in README.md. -->
+<h1>DSP Tools</h1><p class="lead">Each tool below is tied to the metric it helped us compute.</p>
+<h2>From class</h2>
+<table><tr><th>Tool</th><th>Where we used it</th><th>Metric</th></tr>
+<tr><td>Sampling</td><td>Decode at 22,050 Hz, 23 ms frame steps, RMS loudness of 2048-sample windows.</td><td>Tempo, Energy</td></tr>
+<tr><td>Frequency domain (STFT, DFT)</td><td>4096-point Hann STFT is the base of every metric. A DFT of the onset signal is the tempogram. STFT power summed into 8 bands gives bass overlap. Spectral peaks feed the key step.</td><td>Tempo, Key, Spectrum</td></tr>
+<tr><td>Processing in a different basis</td><td>Chroma: change from thousands of frequency bins to 12 pitch classes, which makes two songs' harmony directly comparable.</td><td>Key</td></tr>
+<tr><td>Resampling</td><td>Pitch shift of song B by up to ±2 semitones.</td><td>Key</td></tr>
+<tr><td>Low-pass / high-pass filters, system properties</td><td>400 Hz 4th-order Butterworth splits bass from the rest. −3 dB at 400 Hz, 24 dB/octave. All poles are inside the unit circle (max |pole| = 0.957), so it is stable. Forward-backward filtering gives zero phase.</td><td>Spectrum</td></tr>
+<tr><td>Linear systems, convolution</td><td>Bass swap is a step convolved with a 250 ms boxcar. Cross-correlation of onset signals aligns the beats (−20 ms). Equal-power cos/sin crossfade.</td><td>Tempo, Spectrum</td></tr>
+<tr><td>Image processing</td><td>Self-similarity matrix and a 16×16 checkerboard kernel give the novelty curve that marks section changes.</td><td>Energy</td></tr></table>
+<h2>Outside class</h2>
+<table><tr><th>Tool</th><th>Where we used it</th><th>Metric</th></tr>
+<tr><td>Spectral-flux onset detection</td><td>Spikes on every drum hit. Feeds the tempogram and beat alignment.</td><td>Tempo</td></tr>
+<tr><td>Comb-filter beat tracking</td><td>Finds beats, downbeats and 8-bar phrases, which are the allowed cut points.</td><td>Tempo, Energy</td></tr>
+<tr><td>Krumhansl–Schmuckler key templates</td><td>Names each song's key from 24 profiles.</td><td>Key</td></tr>
+<tr><td>Circular-shift correlation</td><td>Tests pitch shifts of B.</td><td>Key</td></tr>
+<tr><td>WSOLA time-stretching</td><td>Matches B's tempo to A without changing pitch.</td><td>Tempo, Key</td></tr>
+<tr><td>Weighted candidate search</td><td>Scores every exit/entry pair.</td><td>All</td></tr></table>
+<div class="todo"><b>Teammate section: DSP tools</b><ul><li>Add anything each teammate implemented that is not listed here.</li></ul></div>

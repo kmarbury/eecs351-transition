@@ -1,0 +1,19 @@
+<!-- EDIT THIS FILE ONLY. Plain HTML. Patterns are in README.md. -->
+<h1>Results</h1>
+<h2>Demos</h2>
+<div class="demo"><span class="pill">Score 0.85</span> <b>Best Part → Nobody Gets Me</b><br><small>Same tempo (150) and same key (D major). Exit 2:21, enter 0:39. No pitch shift, no stretch.</small><br><audio controls preload="none" src="audio/best_part_to_nobody_gets_me.mp3"></audio><br><small>Audio file: <code>audio/best_part_to_nobody_gets_me.mp3</code> (upload it to the audio folder)</small></div>
+<div class="demo"><span class="pill">Score 0.70</span> <b>Break It Off → Getaway Car</b><br><small>171.5 vs 172 BPM, F♯ minor vs D major. Blend, −0.3% tempo change, exit 1:08, enter 1:19, 11.2 s fade.</small><br><audio controls preload="none" src="audio/break_it_off_to_getaway_car.mp3"></audio><br><small>Audio file: <code>audio/break_it_off_to_getaway_car.mp3</code> (upload it to the audio folder)</small></div>
+<div class="demo"><span class="pill">Score 0.68</span> <b>São Paulo → We Found Love</b><br><small>129 vs 128 BPM, +0.8% tempo, +2 semitones. Exit 3:29, enter 1:31, 14.9 s fade.</small><br><audio controls preload="none" src="audio/sao_paulo_to_we_found_love.mp3"></audio><br><small>Audio file: <code>audio/sao_paulo_to_we_found_love.mp3</code> (upload it to the audio folder)</small></div>
+<h2>When tempos are close</h2>
+<p>All three real pairs are within 1% in tempo, so the system blends them over 8 bars. The tempogram peaks fall inside the ±8% zone, the stretch is tiny (−0.3% to +0.8%), and the beat cross-correlation lands within 20 ms. In our São Paulo plots, the cross-correlation peak is 6× the median and the drums lock cleanly.</p>
+<figure class="fig"><div class="ph">Figure slot: <code>figures/tempo_tempogram.png</code><br>Upload the PNG, then swap this block for an img figure (see README.md)</div><figcaption>Both tempogram peaks fall inside the ±8% stretch zone</figcaption></figure><figure class="fig"><img src="figures/output_cross_correlation.png" alt="Beat alignment peak at −20 ms"><figcaption>Beat alignment peak at −20 ms</figcaption></figure>
+<h2>When tempos are far apart</h2>
+<p>Don't Start Now (124 BPM) vs Levitating (103 BPM) is a 17% gap. Stretching song B that much would sound artificial, so the tempo score is 0 and the system switches to a short 8 s bridge cut with no stretching and no beat alignment. The songs never overlap long enough to clash, but it is a cut and not a blend.</p>
+<div class="todo"><b>Teammate section: Tempo owner</b><ul><li>Add the Don’t Start Now → Levitating tempogram plot and a bridge-mode audio demo.</li><li>Add how the score and plots differ between blend and bridge.</li></ul></div>
+<h2>Challenges</h2>
+<ul><li><b>Uncertain key labels.</b> São Paulo's key reads at only r = 0.60, so we compare raw chroma and do not depend on the label.</li>
+<li><b>Pitch shift without wrecking the beat.</b> Resampling shifts pitch and speed together, so we chain WSOLA to restore the tempo.</li>
+<li><b>Entry point mid-section.</b> The best harmonic fit for São Paulo → We Found Love lands mid-section with a 7.3 dB loudness step, giving energy/structure only 0.34.</li>
+<li><b>Bass clash.</b> Overlap of 57–60% in every pair, solved by the bass swap (down to about 0.1%).</li>
+<li><b>Meter.</b> Best Part (4/4) and Nobody Gets Me (6/8) have the same beat speed but group beats differently. Our system does not score meter yet.</li></ul>
+<div class="todo"><b>Teammate section: Everyone</b><ul><li>Add challenges from your own metric.</li><li>Add lessons learned and future work.</li></ul></div>

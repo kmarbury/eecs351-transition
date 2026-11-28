@@ -1,0 +1,10 @@
+<!-- EDIT THIS FILE ONLY. Plain HTML. Patterns are in README.md. -->
+<h2>Putting it together</h2>
+<p>Every second of São Paulo is compared with every second of We Found Love after the pitch shift, and each phrase-aligned exit/entry pair is scored with all four weights. The ringed winner is 3:29 → 1:31 at 0.681, just ahead of 4:44 → 0:46 at 0.663.</p>
+<figure class="fig"><img src="figures/output_weighted_grid_search.png" alt="Cross-similarity of A and B with candidate cut pairs. The ring is the winner."><figcaption>Cross-similarity of A and B with candidate cut pairs. The ring is the winner.</figcaption></figure>
+<p>Next we line up the drums. Cross-correlating the two songs' hit patterns over the fade finds the offset where the beats land together. The peak is at −20 ms and is 6× the median, the cleanest lock of our three real pairs.</p>
+<figure class="fig"><img src="figures/output_cross_correlation.png" alt="Beat alignment: normalized cross-correlation vs lag, peak at −20 ms"><figcaption>Beat alignment: normalized cross-correlation vs lag, peak at −20 ms</figcaption></figure>
+<p>Then we check the finished mix. A spectrogram of the rendered 14.9 s transition confirms the plan: the low end passes from one song to the other at 7.4 s instead of doubling up, while the cos and sin gains cross at the middle.</p>
+<figure class="fig"><img src="figures/output_STFT_frequency_domain.png" alt="STFT of the rendered crossfade with the equal-power gains and the 400 Hz split"><figcaption>STFT of the rendered crossfade with the equal-power gains and the 400 Hz split</figcaption></figure>
+<p>Finally, the score. Tempo (0.32) and spectrum (0.20) earn nearly full marks. Key (0.11) and energy/structure (0.05) lose most of the missing 0.32. The total is 0.68, and it matches what you hear: the beats lock, while harmony and entry point are the weak parts.</p>
+<figure class="fig"><img src="figures/output_weighted_score.png" alt="The score built up metric by metric"><figcaption>The score built up metric by metric</figcaption></figure>

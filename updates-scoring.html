@@ -1,0 +1,7 @@
+<!-- EDIT THIS FILE ONLY. Plain HTML. Patterns are in README.md. -->
+<h1>Scoring</h1>
+<p class="lead"><code>Score = 0.35 × Tempo + 0.30 × Key + 0.20 × Spectrum + 0.15 × Energy/Structure</code></p>
+<p>Each metric runs from 0 to 1. Weights follow how hard each problem is to fix. Tempo and key errors add audible artifacts, while a bass clash is cheap to filter. One rule overrides the score: if tempos differ by more than 8%, we skip the long blend and use a short bridge cut.</p>
+<table><tr><th>Metric</th><th>Weight</th><th>Score</th><th>Points</th><th>Reason</th></tr><tr><td>Tempo</td><td>0.35</td><td>0.90</td><td>0.32</td><td>129 vs 128 BPM, 0.8% gap</td></tr><tr><td>Key</td><td>0.30</td><td>0.38</td><td>0.11</td><td>Needs a +2 semitone shift</td></tr><tr><td>Spectrum</td><td>0.20</td><td>1.00</td><td>0.20</td><td>Bass swap removes the clash</td></tr><tr><td>Energy / structure</td><td>0.15</td><td>0.34</td><td>0.05</td><td>7.3 dB step, mid-section entry</td></tr><tr><td><b>Total</b></td><td></td><td></td><td><b>0.68</b></td><td>São Paulo → We Found Love</td></tr></table>
+<p>Tempo score is <code>1 − gap/8%</code> (half and double time count as matches). Spectrum score is 1 minus the bass overlap left after filtering. We score every phrase-aligned exit/entry pair and keep the best.</p>
+<figure class="fig"><img src="figures/output_weighted_score.png" alt="The score built up metric by metric"><figcaption>The score built up metric by metric</figcaption></figure>

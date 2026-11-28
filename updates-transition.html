@@ -1,0 +1,11 @@
+<!-- EDIT THIS FILE ONLY. Plain HTML. Patterns are in README.md. -->
+<h1>How the Transition Works</h1><p class="lead">Once the metrics pick the cut, the system builds the audio in five steps.</p>
+<ol><li><b>Pick the mode.</b> Within 8% tempo gap: blend over 8 bars. Otherwise: short bridge cut, no stretching. <i>Driven by tempo.</i></li>
+<li><b>Match B to A.</b> B is time-stretched to A's tempo with WSOLA, which changes speed without changing pitch. If key chose a shift, B is resampled first and the stretch undoes the speed change. <i>Driven by tempo and key.</i></li>
+<li><b>Line up the beats.</b> Cross-correlate both onset signals over the fade, up to half a beat each way, and shift B by the peak lag so the drum hits land together. <i>Driven by tempo.</i></li>
+<li><b>Crossfade with equal power.</b> A fades with cos(πt/2), B with sin(πt/2). Their squares add to 1, so loudness does not dip mid-fade. Fixed design choice; its length is 8 bars so it follows the tempo.</li>
+<li><b>Swap the bass.</b> Split both songs at 400 Hz with a zero-phase Butterworth filter. A keeps its bass for the first half, B takes over at the midpoint through a 250 ms ramp. <i>Driven by spectrum.</i></li></ol>
+<table><tr><th>Part of the fade</th><th>Song A</th><th>Song B</th></tr><tr><td>First half</td><td>Full sound, fading down</td><td>Highs only, fading up</td></tr><tr><td>Midpoint</td><td colspan="2">Bass hands off from A to B over 250 ms</td></tr><tr><td>Second half</td><td>Highs only, fading out</td><td>Full sound, now the main song</td></tr></table>
+<h2>How we generated it</h2>
+<p>One command runs four stages: <code>analysis.py</code> (listen), <code>scoring.py</code> (plan), <code>render.py</code> (mix) and <code>export_matlab.py</code> (data for the MATLAB plots). Output is the transition MP3/WAV, a plain-crossfade version for comparison, the three best handoffs, <code>summary.json</code> and 21 figures.</p>
+<figure class="fig"><img src="figures/output_STFT_frequency_domain.png" alt="Spectrogram of the rendered fade with the bass handoff marked"><figcaption>Spectrogram of the rendered fade with the bass handoff marked</figcaption></figure>

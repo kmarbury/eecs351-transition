@@ -1,0 +1,10 @@
+<!-- EDIT THIS FILE ONLY. Plain HTML. Patterns are in README.md. -->
+<h1>Project Updates</h1><p class="lead">What we found and how far along each part is.</p>
+<h2>Overview of findings</h2>
+<ul><li>Our system scores any two songs from 0 to 1 and renders the transition. Three real pairs scored 0.85, 0.70 and 0.68.</li>
+<li>When tempos are within 8%, a tiny stretch locks the beats. Beyond 8%, we fall back to a short bridge cut.</li>
+<li>Key is the most common weak spot. A pitch shift of up to ±2 semitones can rescue a clash, but not a large one.</li>
+<li>All three real pairs overlap 57–60% in the bass. The 400 Hz bass swap cuts that to about 0.1%.</li>
+<li>Not scored yet: meter (Best Part is 4/4, Nobody Gets Me is 6/8). It would make a good fifth metric.</li></ul>
+<table><tr><th>Pair</th><th>Score</th><th>Tempo (BPM)</th><th>Keys</th><th>Cut</th><th>Main issue</th></tr><tr><td>Best Part → Nobody Gets Me</td><td>0.85</td><td>150 / 150</td><td>D major / D major</td><td>2:21 → 0:39</td><td>Meter differs</td></tr><tr><td>Break It Off → Getaway Car</td><td>0.70</td><td>171.5 / 172</td><td>F♯ minor / D major</td><td>1:08 → 1:19</td><td>Keys don't match</td></tr><tr><td>São Paulo → We Found Love</td><td>0.68</td><td>129 / 128</td><td>C major / F♯ major</td><td>3:29 → 1:31</td><td>Keys far apart, 7.3 dB loudness step</td></tr></table>
+<div class="todo"><b>Teammate section: Progress</b><ul><li>Add a short timeline of milestones.</li><li>Add what is left to do before the final presentation.</li></ul></div>
