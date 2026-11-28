@@ -1,3 +1,7 @@
+// FLAT = true when every file sits in one folder (no pages/, figures/ or audio/ subfolders).
+const FLAT = true;
+const url = f => FLAT ? `${f}.html` : `pages/${f}.html`;
+const fix = t => FLAT ? t.replace(/(src|href)="(figures|audio)\//g, '$1="') : t;
 // Page list: each page is built from one or more files in pages/. Add a file name here to add a section.
 const PAGES = {
   home: ['home'],
@@ -13,7 +17,7 @@ async function route() {
   if (!PAGES[h]) h = 'home';
   const top = h.split('-')[0];
   const subnav = top === 'updates' ? '<div class="sub">' + SUB.map(([k, n]) => `<a href="#${k}" class="${k === h ? 'on' : ''}">${n}</a>`).join('') + '</div>' : '';
-  const parts = await Promise.all(PAGES[h].map(f => fetch(`pages/${f}.html`).then(r => r.ok ? r.text() : `<div class="todo">Could not load pages/${f}.html</div>`).catch(() => `<div class="todo">Could not load pages/${f}.html</div>`)));
+  const parts = await Promise.all(PAGES[h].map(f => fetch(url(f)).then(r => r.ok ? r.text().then(fix) : `<div class="todo">Could not load ${url(f)}</div>`).catch(() => `<div class="todo">Could not load ${url(f)}</div>`)));
   const app = document.getElementById('app');
   app.innerHTML = subnav + parts.join('\n');
   document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.p === top));

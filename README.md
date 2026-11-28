@@ -2,6 +2,9 @@
 
 Live site: Settings -> Pages on GitHub (deploy from branch `main`, folder `/root`).
 
+## Flat layout
+All files sit in one folder (the repo root). `app.js` has `FLAT = true` for this. Upload images and MP3s to the root too, and in your page files write `src="figures/name.png"` or `src="name.png"` (both work).
+
 ## Who edits what (so nobody clashes)
 | Person | Edit only these files in `pages/` |
 |---|---|
