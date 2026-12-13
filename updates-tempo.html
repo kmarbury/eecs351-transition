@@ -1,2 +1,40 @@
 <!-- Tempo owner: edit this file only. -->
-<h1>Metric 1: Tempo</h1><p>Weight 0.35. Do the beats run at the same speed? Tempo is hardest to fix, because stretching a song more than about 8% sounds artificial. Each figure is explained on the <a href="#dataset">Dataset</a> page.</p><figure class="fig"><img src="figures/tempo_sampling.png" alt="Sampling"><figcaption>Sampling</figcaption></figure><figure class="fig"><img src="figures/tempo_frequency_domain_spectrogram.png" alt="STFT spectrogram"><figcaption>STFT spectrogram</figcaption></figure><figure class="fig"><img src="figures/tempo_spectral_flux.png" alt="Spectral flux with beats and downbeats"><figcaption>Spectral flux with beats and downbeats</figcaption></figure><figure class="fig"><img src="figures/tempo_frequency_domain_DFT.png" alt="Tempogram"><figcaption>Tempogram</figcaption></figure><div class="todo"><b>Teammate section: Tempo owner</b><ul><li>What tempo is and why it carries the highest weight.</li><li>Your findings and per-pair BPM results.</li></ul></div>
+<h1>Metric 1: Tempo</h1><p class="lead">Weight 0.35. Do the beats run at the same speed? If two drum patterns run at different speeds, they drift apart during the fade and the mix sounds like a train wreck.</p>
+<h2>What tempo is</h2>
+<p>Tempo is the speed of the beat, measured in beats per minute (BPM). At 128 BPM a beat lands every 60 ÷ 128 = 0.47 s. Four beats make a bar, and eight bars make a phrase, the unit DJs mix in. During a transition both songs play at once, so their beats have to land together for the whole fade. A 1 BPM gap leaves the beats 1 beat apart after just one minute.</p>
+<h2>Why tempo carries the highest weight</h2>
+<ul><li><b>It decides whether a blend is possible at all.</b> Tempo is the only metric that changes the transition mode. Within an 8% gap the system blends over 8 bars. Beyond 8%, it falls back to a short bridge cut, whatever the other metrics say.</li>
+<li><b>It is the hardest problem to fix.</b> A bass clash can be filtered out cheaply, and a key clash can be pitch-shifted by 1–2 semitones. A tempo gap can only be fixed by time-stretching, and stretching more than about 8% adds audible smearing and makes vocals sound artificial.</li>
+<li><b>Everything else depends on it.</b> The beat grid from the tempo step gives the downbeats and 8-bar phrases that are the only allowed cut points. It also sets the fade length (8 bars) and drives the beat alignment in the final mix.</li></ul>
+<h2>Step by step</h2>
+<ol><li><b>Sample.</b> Decode each song at 22,050 Hz and step through it 512 samples (23.2 ms) at a time.</li>
+<li><b>Go to frequency (STFT).</b> Multiply each frame by a 4096-point Hann window and take the FFT. Drum hits appear as short vertical bursts, and the bass drum is strongest below 400 Hz.</li>
+<li><b>Spectral-flux onsets.</b> For each frame, add up only the frequency bins that got <i>louder</i> than in the previous frame. The result is one signal that spikes on every drum hit or note start.</li>
+<li><b>Tempogram (DFT).</b> A steady beat makes the onset signal repeat at a fixed rate, so a DFT of it peaks at that rate. Peak frequency in Hz × 60 = BPM.</li>
+<li><b>Comb-filter beat grid.</b> Slide a comb of evenly spaced impulses at the detected tempo across the onset signal to find where the beats fall. Every 4th beat is a downbeat, and every 8th downbeat is a phrase start, which becomes a candidate cut.</li>
+<li><b>Score and decide.</b> Compare the two tempos, compute the tempo score and pick blend or bridge.</li></ol>
+<figure class="fig"><img src="figures/tempo_sampling.png" alt="Sampling"><figcaption>Sampling: São Paulo at 22,050 Hz. The loud bursts repeat about every 0.47 s, close to 129 BPM.</figcaption></figure>
+<figure class="fig"><img src="figures/tempo_frequency_domain_spectrogram.png" alt="STFT spectrogram"><figcaption>STFT spectrogram around the exit. The regular dark pulses at the bottom are bass drum hits.</figcaption></figure>
+<figure class="fig"><img src="figures/tempo_spectral_flux.png" alt="Spectral flux with beats and downbeats"><figcaption>Spectral-flux onsets with the comb-filter beat grid. Dotted lines are beats and solid lines are downbeats, about 1.85 s apart (4 beats at 129 BPM).</figcaption></figure>
+<figure class="fig"><img src="figures/tempo_frequency_domain_DFT.png" alt="Tempogram"><figcaption>Tempogram: São Paulo peaks at 129 BPM and We Found Love at 128 BPM, both inside the green ±8% stretch zone.</figcaption></figure>
+<h2>The tempo score</h2>
+<pre><code>gap     = min over ratio in {0.5, 1, 2} of  |A.bpm - ratio * B.bpm| / A.bpm
+          # half time and double time count as matches
+s_tempo = max(0, 1 - gap / 0.08)          # 1 at a perfect match, 0 at an 8% gap or more
+
+if gap &lt;= 0.08:
+    mode    = blend over 8 bars
+    stretch = A.bpm / (ratio * B.bpm)     # WSOLA speed change for song B
+else:
+    mode    = short bridge cut            # no stretching, no beat alignment</code></pre>
+<p>The ratio search catches songs that feel the same but are counted differently, for example 70 BPM against 140 BPM. The score falls in a straight line, so a 4% gap scores 0.50. The 8% cutoff is where stretching starts to sound artificial. Because the fade lasts 8 bars, its length follows the tempo: 14.9 s at 129 BPM, 11.2 s at 171.5 BPM.</p>
+<h2>Findings and per-pair results</h2>
+<table><tr><th>Pair</th><th>BPM (A / B)</th><th>Gap</th><th>Tempo score</th><th>Points (of 0.35)</th><th>Stretch on B</th><th>Mode</th></tr>
+<tr><td>Best Part → Nobody Gets Me</td><td>150 / 150</td><td>0.0%</td><td>1.00</td><td>0.35</td><td>none</td><td>Blend, 12.8 s</td></tr>
+<tr><td>Break It Off → Getaway Car</td><td>171.5 / 172</td><td>0.3%</td><td>0.96</td><td>0.34</td><td>−0.3%</td><td>Blend, 11.2 s</td></tr>
+<tr><td>São Paulo → We Found Love</td><td>129 / 128</td><td>0.8%</td><td>0.90</td><td>0.32</td><td>+0.8%</td><td>Blend, 14.9 s</td></tr>
+<tr><td>Don't Start Now → Levitating</td><td>124 / 103</td><td>17%</td><td>0.00</td><td>0.00</td><td>none</td><td>Bridge cut, 8 s</td></tr></table>
+<ul><li><b>All three real pairs are tempo-compatible.</b> Every gap is under 1%, so tempo contributes 0.32–0.35 of its possible 0.35. The stretch is tiny (−0.3% to +0.8%) and inaudible. For São Paulo → We Found Love, most of the lost points come from key and energy, not tempo.</li>
+<li><b>The tempogram peaks are clear.</b> For São Paulo → We Found Love, both main peaks sit well inside the ±8% zone. Smaller peaks (64 and 192 BPM for We Found Love) are harmonics of the main beat, and the half/double-time check keeps them from being mistaken for a mismatch.</li>
+<li><b>The beat grid is accurate enough to align drums.</b> Cross-correlating the onset signals over the fade finds a −20 ms correction, with a peak 6× the median, so the drum hits lock cleanly after the stretch.</li>
+<li><b>Far-apart tempos are handled safely.</b> Don't Start Now vs Levitating is a 17% gap, more than twice the limit. Tempo scores 0, and the system switches to an 8 s bridge cut instead of forcing an unnatural stretch.</li></ul>
