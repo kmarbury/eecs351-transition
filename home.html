@@ -1,41 +1,43 @@
 <!-- EDIT THIS FILE ONLY. Plain HTML. Patterns are in README.md. -->
+<div class="home-page">
 <section class="hero"><h1>Teaching a computer to DJ</h1>
 <p class="lead">Created by Team 7: Jeffrey Zou, Tashina Lake, Aaron Chen, and Kendall Marbury.</p>
 <p class="lead">Our EECS 351 project takes two songs and figures out how to hand one off to the other: where to leave the first track, where to bring in the next, how long to fade, and what to filter. It does all of this with digital signal processing.</p>
 <svg viewBox="0 0 760 150" role="img" aria-label="Song A fading out while song B fades in"><path d="M0 75 Q20 15 40 75 T80 75 T120 75 T160 75 T200 75 T240 75 T280 75 T320 75 T360 75 T400 75 T440 75 T480 75 T520 75 T560 75 T600 75 T640 75 T680 75 T720 75 T760 75" fill="none" stroke="#00274c" stroke-opacity=".6" stroke-width="6"/><path d="M0 75 Q15 40 30 75 T60 75 T90 75 T120 75 T150 75 T180 75 T210 75 T240 75 T270 75 T300 75 T330 75 T360 75 T390 75 T420 75 T450 75 T480 75 T510 75 T540 75 T570 75 T600 75 T630 75 T660 75 T690 75 T720 75 T750 75" fill="none" stroke="#e0a800" stroke-width="6"/><text x="8" y="140" fill="currentColor" font-size="14" font-family="sans-serif">Song A fades out (cos)</text><text x="752" y="140" text-anchor="end" fill="currentColor" font-size="14" font-family="sans-serif">Song B fades in (sin)</text></svg></section>
 
+<section class="home-section">
 <h2>Background</h2>
-<h3>Why song transitions are hard</h3>
-<p>Before switching tracks, a DJ is listening for more than just a good moment in the song. The speed, notes, low end, and musical phrasing all have to work together. Get one of them wrong and the transition can sound off.</p>
-<h3>Beats drift apart</h3>
-<p>When songs move at different tempos, their beats slip out of sync within seconds of overlapping.</p>
-<h3>Notes clash</h3>
-<p>Tracks in unrelated keys can sound sour when their melodies play together.</p>
-<h3>Bass gets muddy</h3>
-<p>Two kick drums and basslines fighting for the same space can leave the low end muddy. A clean handoff makes room for one track at a time.</p>
-<h3>Bad timing</h3>
-<p>A switch in the middle of a chorus, or into a much quieter passage, can feel abrupt even when the tracks are in tune and on beat.</p>
+<p class="section-intro">Before a DJ blends two tracks, they listen for more than a good moment in each song. Speed, harmony, bass, and phrasing all have to line up well enough for the handoff to feel natural.</p>
+<div class="home-grid home-background-grid">
+<article class="home-card"><h3>Beats drift apart</h3><p>When tracks run at different tempos, the kicks may line up at first and then slide apart as the songs overlap. Even a small gap becomes obvious over a long fade, so the system checks the tempo and aligns the beats before mixing.</p></article>
+<article class="home-card"><h3>Notes clash</h3><p>A steady beat does not guarantee that two songs sound good together. If their keys have little in common, the melodies can clash; the system scores the key match and can make a small pitch adjustment when it helps.</p></article>
+<article class="home-card"><h3>Bass gets muddy</h3><p>Kick drums and basslines both need room in the low frequencies. Let both tracks play full strength there and the low end can turn to mush, so the mix filters the bass and hands it from one song to the other midway through the fade.</p></article>
+<article class="home-card"><h3>Bad timing</h3><p>Even compatible tracks can make an awkward transition if the switch lands in the middle of a chorus or drops into a much quieter passage. The system compares phrase-aligned moments and favors an exit and entry that fit the songs' energy and structure.</p></article>
+</div>
+</section>
 
+<section class="home-section">
 <h2>Project overview</h2>
-<h3>How it works: listen, plan, mix</h3>
-<p>For each pair of songs, the full pipeline takes about 25 seconds. It produces a finished transition and 21 MATLAB plots showing the DSP steps along the way.</p>
+<p class="section-intro">For each pair, the full pipeline takes about 25 seconds. It returns a finished transition and 21 MATLAB plots, so we can inspect both the result and the signal-processing steps that led to it.</p>
+<div class="home-grid home-steps">
+<article class="home-card"><p class="step-label">STEP 1 · LISTEN</p><h3>Measure four metrics</h3><p>We analyze tempo, key, frequency content, and loudness and structure in both songs. Those measurements show how the tracks compare and which parts of each song are worth considering for a handoff.</p><p class="step-tools"><b>Tools:</b> STFT, spectral flux, tempogram, chroma, and RMS.</p></article>
+<article class="home-card"><p class="step-label">STEP 2 · PLAN</p><h3>Pick the switch point</h3><p>We score 63 possible pairings of 8-bar phrases using the four weighted metrics. A self-similarity matrix and novelty curve help describe musical structure; a weighted search then picks the highest-scoring exit and entry.</p><p class="step-tools"><b>Tools:</b> self-similarity, novelty curve, and weighted search.</p></article>
+<article class="home-card"><p class="step-label">STEP 3 · MIX</p><h3>Build the fade</h3><p>Song B is resampled and pitched as needed to match song A, then cross-correlation lines up their beats. Filters hand the bass over halfway through the fade, keeping the low end from doubling up.</p><p class="step-tools"><b>Tools:</b> resampling, cross-correlation, and Butterworth filters.</p></article>
+</div>
 
-<h3>Step 1 · Listen: measure four metrics</h3>
-<p>We analyze each song's tempo, key, frequency content, and loudness and structure. The tools include STFT, spectral flux, tempogram, chroma, and RMS.</p>
-
-<h3>Step 2 · Plan: pick the switch point</h3>
-<p>We score every pairing of 8-bar phrases using the four weighted metrics. The top choice out of 63 candidates becomes the cut. This stage uses self-similarity, a novelty curve, and a weighted search.</p>
-
-<h3>Step 3 · Mix: build the fade</h3>
-<p>Song B is adjusted to match song A, then their beats are lined up. Halfway through the fade, the bass switches over so the low end doesn't have to carry both tracks at once. The mix uses resampling, cross-correlation, and Butterworth filters.</p>
-
+<div class="home-score">
 <h3>One score from four weighted metrics</h3>
-<p>Each metric scores a transition from 0 to 1. Tempo clashes are hardest to hide, so tempo gets the largest weight; the other weights reflect how much each factor matters to the handoff.</p>
+<p>Each metric contributes a score from 0 to 1. Tempo gets the largest weight because a beat clash is hard to hide; the other weights balance pitch, frequency overlap, and the timing of the cut.</p>
 <table><tr><th>Metric</th><th>Weight</th><th>What it measures</th></tr><tr><td>Tempo</td><td>0.35</td><td>Stretch and beat sync</td></tr><tr><td>Key</td><td>0.30</td><td>Pitch shift and cut</td></tr><tr><td>Spectrum</td><td>0.20</td><td>Bass swap</td></tr><tr><td>Energy &amp; structure</td><td>0.15</td><td>Where to cut</td></tr></table>
-<p><b>score = 0.35 · tempo + 0.30 · key + 0.20 · spectrum + 0.15 · energy</b></p>
+<p class="home-formula"><b>score = 0.35 · tempo + 0.30 · key + 0.20 · spectrum + 0.15 · energy</b></p>
 <p>Tempo and spectrum shape how we mix the tracks; key and energy help choose where the switch happens.</p>
+</div>
+</section>
 
+<section class="home-section">
 <h2>Hear a transition</h2>
-<p>Here’s one example from the project: São Paulo into We Found Love. Their tempos are close (129 vs. 128 BPM), but their keys are far apart, so the second track is sped up 0.8% and pitched up two semitones. The clip has 16 seconds of São Paulo, a 14.9-second fade, and then 16 seconds of We Found Love.</p>
+<p class="section-intro">In São Paulo → We Found Love, the tempos are close (129 vs. 128 BPM), but the keys are far apart. The system speeds up the second track by 0.8% and shifts it up two semitones. This clip starts with 16 seconds of São Paulo, fades for 14.9 seconds, then finishes with 16 seconds of We Found Love.</p>
 <div class="demo"><span class="pill">Recommended</span> <b>São Paulo → We Found Love</b><br><small>Fade with bass swap. Exit 3:29, enter 1:31.</small><br><audio controls preload="none" src="./audio/sao_paulo_to_we_found_love.mp3"></audio></div>
-<p>For the analysis behind these choices, visit <a href="#analysis">Analysis</a>. <a href="#methods">Methods</a> follows the work on each metric.</p>
+<p>For more detail, visit <a href="#analysis">Analysis</a> or follow the work on each metric in <a href="#methods">Methods</a>.</p>
+</section>
+</div>
