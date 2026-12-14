@@ -20,4 +20,13 @@
 <p>Right now, a score like 0.68 is useful for comparing candidates, but we don't have a tested scale that tells us whether it sounds good. We'd like to compare scores with listener ratings and plain crossfades, then use those results to see whether meaningful score ranges can be established. For now, the choice between a blend and a bridge depends on the tempo gap, not the overall score.</p>
 <p>We'd also like to account for meter, improve how we choose section boundaries and handle loudness differences, and look at ways to make the bridge cut smoother for tracks with larger tempo gaps.</p>
 <p>Listen to the examples and see their scores on the <a href="#results">Results</a> page.</p>
+
+<h2>Code and references</h2>
+<p>The project code is available on <a href="https://github.com/tananatan/song-transition-system">GitHub</a>.</p>
+<ul>
+<li>Carol L. Krumhansl, <a href="https://doi.org/10.1093/acprof:oso/9780195148367.003.0004">“A Key-Finding Algorithm Based on Tonal Hierarchies”</a> (2001): key profiles and the Krumhansl–Schmuckler algorithm.</li>
+<li>Jonathan Foote, <a href="https://doi.org/10.1109/ICME.2000.869637">“Automatic Audio Segmentation Using a Measure of Audio Novelty”</a> (2000): novelty detection and section boundaries.</li>
+<li>W. Verhelst and M. Roelands, <a href="https://doi.org/10.1109/ICASSP.1993.319366">“An Overlap-Add Technique Based on Waveform Similarity (WSOLA) for High Quality Time-Scale Modification of Speech”</a> (1993): time-stretching.</li>
+<li>FFmpeg, <a href="https://ffmpeg.org/ffmpeg-filters.html#atempo">audio filter documentation</a>: the <code>atempo</code> and resampling filters used in the project.</li>
+</ul>
 </div>

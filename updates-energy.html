@@ -31,11 +31,13 @@
 <p>The self-similarity matrix shows which parts of a song resemble one another. The checkerboard responds when the audio changes across a point, giving us a novelty curve whose peaks suggest section boundaries.</p>
 
 <h2>The energy and structure score</h2>
-<p>For each candidate, we compare the loudness at the exit and entry and check their section matches. In pseudocode:</p>
+<p>For each candidate, we compare loudness over the next 4 seconds at the exit and entry. The loudness score is 1 − |dB difference| / 12. For structure, we read the novelty curve within ±1 second of each cut point. In pseudocode:</p>
 <pre><code>for tA in phrase_starts_in_second_half(song_A):
     for tB in phrase_starts_in_first_45_percent(song_B):
-        loudness = loudness_match(tA, tB)
-        structure = novelty_at(tA, tB)
+        level_A = loudness_db_over_next_4s(song_A, tA)
+        level_B = loudness_db_over_next_4s(song_B, tB)
+        loudness = 1 - abs(level_A - level_B) / 12
+        structure = novelty_at(tA, tB, window=±1 second)
 
         s_energy = 0.5 * loudness + 0.5 * structure
         energy_points = 0.15 * s_energy
