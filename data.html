@@ -1,0 +1,32 @@
+<!-- EDIT THIS FILE ONLY. Plain HTML. Patterns are in README.md. -->
+<h1>Data</h1>
+<h2>What the data is</h2>
+<p>The system works directly from raw MP3 song files. There is no training set; each song is measured as it comes in.</p>
+
+<h2>The songs</h2>
+<p>Track lengths were not included in the project data, so they are left blank to fill in for the exact versions used.</p>
+<table><tr><th>Title</th><th>Artist</th><th>Length</th><th>BPM</th><th>Key</th></tr>
+<tr><td>São Paulo</td><td>The Weeknd</td><td>—</td><td>129</td><td>C major</td></tr>
+<tr><td>We Found Love</td><td>Rihanna ft. Calvin Harris</td><td>—</td><td>128</td><td>F♯ major</td></tr>
+<tr><td>Best Part</td><td>Daniel Caesar ft. H.E.R.</td><td>—</td><td>150</td><td>D major</td></tr>
+<tr><td>Nobody Gets Me</td><td>SZA</td><td>—</td><td>150</td><td>D major</td></tr>
+<tr><td>Break It Off</td><td>PinkPantheress</td><td>—</td><td>171.5</td><td>F♯ minor</td></tr>
+<tr><td>Getaway Car</td><td>Taylor Swift</td><td>—</td><td>172</td><td>D major</td></tr>
+<tr><td>Don't Start Now</td><td>Dua Lipa</td><td>—</td><td>124</td><td>—</td></tr>
+<tr><td>Levitating</td><td>Dua Lipa</td><td>—</td><td>103</td><td>—</td></tr></table>
+
+<h2>Why each pair</h2>
+<table><tr><th>Pair</th><th>Why we chose it</th><th>Tempo (BPM)</th><th>Key</th></tr>
+<tr><td>São Paulo (The Weeknd) → We Found Love (Rihanna ft. Calvin Harris)</td><td>Main demo: close tempo, clashing keys</td><td>129 / 128</td><td>C major / F♯ major</td></tr>
+<tr><td>Best Part (Daniel Caesar ft. H.E.R.) → Nobody Gets Me (SZA)</td><td>Same tempo and key, but 4/4 vs. 6/8 meter</td><td>150 / 150</td><td>D major / D major</td></tr>
+<tr><td>Break It Off (PinkPantheress) → Getaway Car (Taylor Swift)</td><td>Close tempo, keys don't match</td><td>171.5 / 172</td><td>F♯ minor / D major</td></tr>
+<tr><td>Don't Start Now (Dua Lipa) → Levitating (Dua Lipa)</td><td>Far-apart tempo test (17% gap): forces the bridge cut</td><td>124 / 103</td><td>—</td></tr></table>
+
+<h2>How it's prepared</h2>
+<p>For analysis, each MP3 is decoded to mono at 22,050 Hz, giving a highest measurable frequency of 11 kHz. We use 512-sample steps (about 23 ms) and a 4096-point Hann-window STFT. The finished transition is rendered at 44.1 kHz in stereo.</p>
+
+<h2>What comes out</h2>
+<p>The system writes transition scores and cut points to <code>summary.json</code>, plot data to <code>.mat</code> files, and the finished transitions as MP3s.</p>
+
+<h2>Search window</h2>
+<p>The exit point is searched in the second half of song A; the entry point is searched in the first 45% of song B. Both must land on an 8-bar phrase start. This is the search window used by the code.</p>

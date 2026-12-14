@@ -1,12 +1,41 @@
 <!-- EDIT THIS FILE ONLY. Plain HTML. Patterns are in README.md. -->
 <section class="hero"><h1>Teaching a computer to DJ</h1>
-<p class="lead">Created by Team 7: Jeffrey Zou, Tashina Lake, Aaron Chen,  Kendall Marbury</p>
-<p class="lead">Our EECS 351 project takes two songs and builds the handoff between them automatically: where to leave song A, where to enter song B, how long to fade, and what to filter. Everything is done with digital signal processing.</p><svg viewBox="0 0 760 150" role="img" aria-label="Song A fading out while song B fades in"><path d="M0 75 Q20 15 40 75 T80 75 T120 75 T160 75 T200 75 T240 75 T280 75 T320 75 T360 75 T400 75 T440 75 T480 75 T520 75 T560 75 T600 75 T640 75 T680 75 T720 75 T760 75" fill="none" stroke="#00274c" stroke-opacity=".6" stroke-width="6"/><path d="M0 75 Q15 40 30 75 T60 75 T90 75 T120 75 T150 75 T180 75 T210 75 T240 75 T270 75 T300 75 T330 75 T360 75 T390 75 T420 75 T450 75 T480 75 T510 75 T540 75 T570 75 T600 75 T630 75 T660 75 T690 75 T720 75 T750 75" fill="none" stroke="#e0a800" stroke-width="6"/><text x="8" y="140" fill="currentColor" font-size="14" font-family="sans-serif">Song A fades out (cos)</text><text x="752" y="140" text-anchor="end" fill="currentColor" font-size="14" font-family="sans-serif">Song B fades in (sin)</text></svg></section>
-<h2>What the system does</h2>
-<p>DJs blend songs by matching speed and key, then swapping bass lines so the low end never gets muddy. Our system does the same in four steps: <b>listen</b> to both songs, <b>score</b> how well they fit, <b>plan</b> the best cut, and <b>mix</b> the transition. The score combines four measurements:</p>
-<table><tr><th>Metric</th><th>Weight</th><th>Question it answers</th></tr><tr><td>Tempo</td><td>0.35</td><td>Do the beats run at the same speed?</td></tr><tr><td>Key</td><td>0.30</td><td>Do the notes agree, or do they clash?</td></tr><tr><td>Spectrum</td><td>0.20</td><td>Are both songs loud in the same frequencies, usually the bass?</td></tr><tr><td>Energy / structure</td><td>0.15</td><td>Is this a good moment to switch?</td></tr></table>
-<h2>Demo: São Paulo → We Found Love</h2>
-<p>This pair scored <b>0.68 / 1.00</b>. The tempos match (129 vs 128 BPM) but the keys are far apart, so We Found Love is sped up 0.8% and pitched up 2 semitones. The clip has 16 s of São Paulo, a 14.9 s fade, then 16 s of We Found Love.</p>
+<p class="lead">Created by Team 7: Jeffrey Zou, Tashina Lake, Aaron Chen, and Kendall Marbury.</p>
+<p class="lead">Our EECS 351 project takes two songs and figures out how to hand one off to the other: where to leave the first track, where to bring in the next, how long to fade, and what to filter. It does all of this with digital signal processing.</p>
+<svg viewBox="0 0 760 150" role="img" aria-label="Song A fading out while song B fades in"><path d="M0 75 Q20 15 40 75 T80 75 T120 75 T160 75 T200 75 T240 75 T280 75 T320 75 T360 75 T400 75 T440 75 T480 75 T520 75 T560 75 T600 75 T640 75 T680 75 T720 75 T760 75" fill="none" stroke="#00274c" stroke-opacity=".6" stroke-width="6"/><path d="M0 75 Q15 40 30 75 T60 75 T90 75 T120 75 T150 75 T180 75 T210 75 T240 75 T270 75 T300 75 T330 75 T360 75 T390 75 T420 75 T450 75 T480 75 T510 75 T540 75 T570 75 T600 75 T630 75 T660 75 T690 75 T720 75 T750 75" fill="none" stroke="#e0a800" stroke-width="6"/><text x="8" y="140" fill="currentColor" font-size="14" font-family="sans-serif">Song A fades out (cos)</text><text x="752" y="140" text-anchor="end" fill="currentColor" font-size="14" font-family="sans-serif">Song B fades in (sin)</text></svg></section>
+
+<h2>Background</h2>
+<h3>Why song transitions are hard</h3>
+<p>Before switching tracks, a DJ is listening for more than just a good moment in the song. The speed, notes, low end, and musical phrasing all have to work together. Get one of them wrong and the transition can sound off.</p>
+<h3>Beats drift apart</h3>
+<p>When songs move at different tempos, their beats slip out of sync within seconds of overlapping.</p>
+<h3>Notes clash</h3>
+<p>Tracks in unrelated keys can sound sour when their melodies play together.</p>
+<h3>Bass gets muddy</h3>
+<p>Two kick drums and basslines fighting for the same space can leave the low end muddy. A clean handoff makes room for one track at a time.</p>
+<h3>Bad timing</h3>
+<p>A switch in the middle of a chorus, or into a much quieter passage, can feel abrupt even when the tracks are in tune and on beat.</p>
+
+<h2>Project overview</h2>
+<h3>How it works: listen, plan, mix</h3>
+<p>For each pair of songs, the full pipeline takes about 25 seconds. It produces a finished transition and 21 MATLAB plots showing the DSP steps along the way.</p>
+
+<h3>Step 1 · Listen: measure four metrics</h3>
+<p>We analyze each song's tempo, key, frequency content, and loudness and structure. The tools include STFT, spectral flux, tempogram, chroma, and RMS.</p>
+
+<h3>Step 2 · Plan: pick the switch point</h3>
+<p>We score every pairing of 8-bar phrases using the four weighted metrics. The top choice out of 63 candidates becomes the cut. This stage uses self-similarity, a novelty curve, and a weighted search.</p>
+
+<h3>Step 3 · Mix: build the fade</h3>
+<p>Song B is adjusted to match song A, then their beats are lined up. Halfway through the fade, the bass switches over so the low end doesn't have to carry both tracks at once. The mix uses resampling, cross-correlation, and Butterworth filters.</p>
+
+<h3>One score from four weighted metrics</h3>
+<p>Each metric scores a transition from 0 to 1. Tempo clashes are hardest to hide, so tempo gets the largest weight; the other weights reflect how much each factor matters to the handoff.</p>
+<table><tr><th>Metric</th><th>Weight</th><th>What it measures</th></tr><tr><td>Tempo</td><td>0.35</td><td>Stretch and beat sync</td></tr><tr><td>Key</td><td>0.30</td><td>Pitch shift and cut</td></tr><tr><td>Spectrum</td><td>0.20</td><td>Bass swap</td></tr><tr><td>Energy &amp; structure</td><td>0.15</td><td>Where to cut</td></tr></table>
+<p><b>score = 0.35 · tempo + 0.30 · key + 0.20 · spectrum + 0.15 · energy</b></p>
+<p>Tempo and spectrum shape how we mix the tracks; key and energy help choose where the switch happens.</p>
+
+<h2>Hear a transition</h2>
+<p>Here’s one example from the project: São Paulo into We Found Love. Their tempos are close (129 vs. 128 BPM), but their keys are far apart, so the second track is sped up 0.8% and pitched up two semitones. The clip has 16 seconds of São Paulo, a 14.9-second fade, and then 16 seconds of We Found Love.</p>
 <div class="demo"><span class="pill">Recommended</span> <b>São Paulo → We Found Love</b><br><small>Fade with bass swap. Exit 3:29, enter 1:31.</small><br><audio controls preload="none" src="./audio/sao_paulo_to_we_found_love.mp3"></audio></div>
-<div class="demo"><span class="pill">For comparison</span> <b>Same pair, plain crossfade</b><br><small>No bass swap. Listen for the muddy low end in the middle of the fade.</small><br><audio controls preload="none" src="./audio/transition_plain.mp3"></audio></div>
-<p>Curious how we got here? The <a href="#dataset">Dataset</a> page walks through the plots, and <a href="#updates">Project Updates</a> covers each metric.</p>
+<p>For the analysis behind these choices, visit <a href="#analysis">Analysis</a>. <a href="#methods">Methods</a> follows the work on each metric.</p>

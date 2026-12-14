@@ -8,11 +8,11 @@ All files sit in one folder (the repo root). `app.js` has `FLAT = true` for this
 ## Who edits what (so nobody clashes)
 | Person | Edit only these files in `pages/` |
 |---|---|
-| Key owner | `dataset-key.html`, `updates-key.html` |
-| Tempo owner | `dataset-tempo.html`, `updates-tempo.html` |
-| Spectrum owner | `dataset-spectrum.html`, `updates-spectrum.html` |
-| Energy / structure owner | `dataset-energy.html`, `updates-energy.html` |
-| Shared (agree before editing) | `home.html`, `dataset-intro.html`, `dataset-output.html`, `updates.html`, `updates-scoring.html`, `updates-transition.html`, `dsp.html`, `results.html` |
+| Key owner | `analysis-key.html`, `updates-key.html` |
+| Tempo owner | `analysis-tempo.html`, `updates-tempo.html` |
+| Spectrum owner | `analysis-spectrum.html`, `updates-spectrum.html` |
+| Energy / structure owner | `analysis-energy.html`, `updates-energy.html` |
+| Shared (agree before editing) | `home.html`, `analysis-intro.html`, `analysis-output.html`, `updates.html`, `updates-scoring.html`, `updates-transition.html`, `dsp.html`, `results.html` |
 
 Never edit `index.html`, `app.js` or `style.css` unless the team agrees. Put images in `figures/` and audio in `audio/`.
 
