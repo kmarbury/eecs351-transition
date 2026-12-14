@@ -1,2 +1,38 @@
 <!-- Spectrum owner: edit this file only. -->
-<h1>Metric 3: Spectrum</h1><p>Weight 0.20. Are both songs loud in the same frequencies? A clash in the bass is cheap to filter out, so this metric carries a lower weight. Each figure is explained on the <a href="#dataset">Dataset</a> page.</p><figure class="fig"><img src="figures/spectrum_frequency_domain_STFT_power_summer.png" alt="Band energy"><figcaption>Band energy</figcaption></figure><figure class="fig"><img src="figures/spectrum_system_properties_filters.png" alt="Filter magnitude and phase"><figcaption>Filter magnitude and phase</figcaption></figure><figure class="fig"><img src="figures/spectrum_system_properties_pole_zero_plot.png" alt="Pole-zero plot"><figcaption>Pole-zero plot</figcaption></figure><figure class="fig"><img src="figures/spectrum_linear_system_response.png" alt="Impulse and step response"><figcaption>Impulse and step response</figcaption></figure><figure class="fig"><img src="figures/spectrum_gain_crossfade.png" alt="Bass ramp and equal-power gains"><figcaption>Bass ramp and equal-power gains</figcaption></figure><div class="todo"><b>Teammate section: Spectrum owner</b><ul><li>Overlap dropped from 57–60% to about 0.1% after the bass swap. Add your per-pair results.</li></ul></div>
+<h1>Metric 3: Spectrum</h1>
+<p class="lead">Weight 0.20. Even when the beats line up, two strong basslines can make a transition sound muddy. We score how much bass overlap is left after filtering. Spectrum gets less weight than tempo or key because we can control the bass separately in the mix.</p>
+
+<h2>Measure the overlap</h2>
+<figure class="fig">
+  <img src="figures/spectrum_frequency_domain_STFT_power_summer.png" alt="Share of each song's energy across eight frequency bands">
+  <figcaption>Frequency-band energy before filtering</figcaption>
+</figure>
+<p>We summed STFT power into eight bands and compared the first three, below 250 Hz. The songs peak in different bass bands, but both bring enough low end to compete in a plain crossfade.</p>
+
+<h2>Split the bass from the rest</h2>
+<figure class="fig">
+  <img src="figures/spectrum_system_properties_filters.png" alt="Magnitude and phase of the low-pass and high-pass filters">
+  <figcaption>400 Hz Butterworth split: one pass versus forward and backward</figcaption>
+</figure>
+<p>We used a fourth-order Butterworth pair with a 400 Hz design cutoff. The dashed curves show the result of filtering forward and backward: a sharper split without a phase shift. The 250 Hz band limit measures overlap; the 400 Hz cutoff is what we used to split the audio.</p>
+
+<figure class="fig">
+  <img src="figures/spectrum_system_properties_pole_zero_plot.png" alt="Four filter poles inside the unit circle">
+  <figcaption>Stability check for the two filters</figcaption>
+</figure>
+<p>Both filters share the same four poles, and all are inside the unit circle. That tells us the individual filters are stable.</p>
+
+<figure class="fig">
+  <img src="figures/spectrum_linear_system_response.png" alt="Low-pass impulse and step responses">
+  <figcaption>How quickly the low-pass response settles</figcaption>
+</figure>
+<p>The impulse dies out within a few milliseconds, and the step settles near 1 after a small overshoot. This checks for ringing that the frequency-response plot doesn't show directly.</p>
+
+<h2>Hand off the bass</h2>
+<figure class="fig">
+  <img src="figures/spectrum_gain_crossfade.png" alt="Bass handoff ramp above the longer equal-power crossfade">
+  <figcaption>Short bass handoff, longer crossfade for the remaining frequencies</figcaption>
+</figure>
+<p>The top plot shows the outgoing bass dropping as the incoming bass takes over. We used a 250 ms ramp at the midpoint instead of a hard switch that could click. The remaining frequencies keep fading across the full 14.9 seconds, as shown in the bottom plot.</p>
+
+<p><b>Result.</b> For São Paulo → We Found Love, the reported bass overlap went from about 60% to about 0.1%, earning 0.20 out of 0.20 after rounding. See <a href="#dataset">Data Findings</a> for the detailed plot walkthrough.</p>
