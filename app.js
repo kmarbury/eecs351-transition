@@ -10,7 +10,7 @@ const PAGES = {
   methods: ['updates'],
   'methods-tempo': ['updates-tempo'], 'methods-key': ['updates-key'], 'methods-spectrum': ['updates-spectrum'],
   'methods-energy': ['updates-energy'], 'methods-scoring': ['updates-scoring'], 'methods-transition': ['updates-transition'],
-  dsp: ['dsp'], results: ['results']
+  dsp: ['dsp'], results: ['results'], conclusions: ['conclusions'], team: ['team']
 };
 const SUB = [['methods','Overview'],['methods-tempo','Tempo'],['methods-key','Key'],['methods-spectrum','Spectrum'],['methods-energy','Energy &amp; Structure'],['methods-scoring','Scoring'],['methods-transition','How the Transition Works']];
 const ALIASES = {
@@ -33,7 +33,7 @@ async function route() {
   const app = document.getElementById('app');
   app.innerHTML = subnav + parts.join('\n');
   document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.p === top));
-  const title = { methods: 'Methods', analysis: 'Analysis' }[top] || top[0].toUpperCase() + top.slice(1);
+  const title = { methods: 'Methods', analysis: 'Analysis', team: 'Team Members' }[top] || top[0].toUpperCase() + top.slice(1);
   document.title = title + ' – Song Transition System';
   scrollTo(0, 0);
 }

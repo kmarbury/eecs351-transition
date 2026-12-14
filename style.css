@@ -38,7 +38,17 @@ pre code{background:none;padding:0}
 .home-page .home-card p{margin:0}
 .home-page .home-card .step-label{font:700 12px/1.3 "Bricolage Grotesque",system-ui,sans-serif;color:var(--mute);letter-spacing:.08em;margin:0 0 9px}
 .home-page .home-card .step-tools{font-size:15px;color:var(--mute);margin-top:14px}
+.home-page .team-avatar{display:block;width:64px;height:64px;padding:8px;margin-bottom:14px;border-radius:50%;background:var(--bg);fill:var(--mute)}
+.home-page .team-grid a{overflow-wrap:anywhere}
+.home-page .team-grid p+p{margin-top:8px}
 .home-page .home-score{margin-top:30px;padding:22px 24px;background:var(--card);border-left:5px solid var(--maize);border-radius:0 8px 8px 0}
 .home-page .home-score h3{font-size:25px;margin:0 0 10px}
 .home-page .home-formula{font:600 clamp(14px,2.2vw,19px)/1.5 "Bricolage Grotesque",system-ui,sans-serif;overflow-wrap:anywhere;background:var(--bg);padding:12px 14px;border-radius:6px}
+.analysis-section{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.analysis-section summary{cursor:pointer;padding:16px 20px;font:700 21px/1.3 "Bricolage Grotesque",system-ui,sans-serif}
+.analysis-section summary small{display:block;margin:5px 0 0 22px;font:500 15px/1.4 "Bricolage Grotesque",system-ui,sans-serif;color:var(--mute)}
+.analysis-section summary:focus-visible{outline:2px solid var(--maize);outline-offset:-3px}
+.analysis-content{padding:0 20px 20px;border-top:1px solid var(--line)}
+.analysis-content p{max-width:none}
+.results-page p,.results-page li,.conclusions-page p,.conclusions-page li{max-width:none}
 @media(max-width:700px){.home-page .home-section{margin-top:38px;padding-top:20px}.home-page .home-background-grid,.home-page .home-steps{grid-template-columns:1fr}.home-page .home-card{padding:18px}}

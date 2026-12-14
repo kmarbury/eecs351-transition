@@ -1,2 +1,46 @@
 <!-- Energy owner: edit this file only. -->
-<h1>Metric 4: Energy &amp; Structure</h1><p>Weight 0.15.</p><div class="todo"><b>Teammate section: Energy/structure owner</b><ul><li>RMS loudness and the 12 dB mismatch rule.</li><li>Self-similarity matrix, checkerboard kernel and novelty curve (figures are on the Analysis page and in figures/).</li><li>Beat tracking and 8-bar phrase candidates. Findings per pair.</li></ul></div>
+<h1>Metric 4: Energy &amp; Structure</h1>
+<p class="lead">Weight 0.15. This metric asks whether it's a good moment to switch songs: are they at similar loudness levels, and are they near section changes?</p>
+
+<h2>Why energy and structure matter</h2>
+<p>A transition can feel abrupt even when the beats and notes fit. A large loudness difference can make the incoming song feel too quiet or too loud, while a cut in the middle of a section can interrupt the music's phrasing. This metric helps the system choose between candidate cuts.</p>
+
+<h2>Step by step</h2>
+<ol>
+<li><b>Measure loudness.</b> Track root mean square (RMS) loudness over time and compare the levels at each candidate exit and entry.</li>
+<li><b>Describe each second.</b> Reuse STFT-derived chroma and band energy to create a fingerprint of each part of the song.</li>
+<li><b>Compare sections.</b> Compare the fingerprints within each song to build a self-similarity matrix. Repeated or similar parts form blocks in the matrix.</li>
+<li><b>Find boundaries.</b> Slide a checkerboard filter along the matrix diagonal. Its response forms a novelty curve, where peaks mark likely section changes.</li>
+<li><b>Score candidate cuts.</b> Compare loudness and section changes at each phrase-aligned exit and entry.</li>
+</ol>
+
+<h2>Measuring loudness and structure</h2>
+<p>We calculate RMS loudness in 2048-sample windows, stepping forward 512 samples at a time. We also compare one-second blocks of chroma and band energy within each song:</p>
+<pre><code>for song in (song_A, song_B):
+    for frame in frames(song, size=2048, hop=512):
+        rms[frame] = sqrt(mean(frame ** 2))
+        loudness_db[frame] = 20 * log10(max(rms[frame], epsilon))
+
+    features = one_second_blocks(song.chroma, song.band_energy)
+    for i, j in all_pairs(features):
+        similarity[i, j] = cosine(features[i], features[j])
+
+    # Slide the 16×16 checkerboard along the matrix diagonal.
+    for second in song:
+        novelty[second] = checkerboard_response(similarity, second)</code></pre>
+<p>The self-similarity matrix shows which parts of a song resemble one another. The checkerboard responds when the audio changes across a point, giving us a novelty curve whose peaks suggest section boundaries.</p>
+
+<h2>The energy and structure score</h2>
+<p>For each candidate, we compare the loudness at the exit and entry and check their section matches. In pseudocode:</p>
+<pre><code>for tA in phrase_starts_in_second_half(song_A):
+    for tB in phrase_starts_in_first_45_percent(song_B):
+        loudness = loudness_match(tA, tB)
+        structure = novelty_at(tA, tB)
+
+        s_energy = 0.5 * loudness + 0.5 * structure
+        energy_points = 0.15 * s_energy
+        total = 0.35 * s_tempo + 0.30 * s_key \
+              + 0.20 * s_spectrum + energy_points
+
+best_cut = candidate with the highest total</code></pre>
+<p>Loudness and structure each make up half the metric, which contributes up to 0.15 to the total. The system compares that score with the other three metrics before choosing a cut. See <a href="#analysis">Analysis</a> for the plots and scores for São Paulo → We Found Love.</p>

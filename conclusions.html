@@ -1,0 +1,23 @@
+<!-- EDIT THIS FILE ONLY. Plain HTML. Patterns are in README.md. -->
+<div class="conclusions-page">
+<h1>Conclusions</h1>
+<h2>Challenges</h2>
+<ul>
+<li><b>Tempo gaps:</b> Small speed differences can be adjusted, but a large stretch risks changing the sound of the track. For pairs more than 8% apart, we use a short bridge cut rather than force a long blend.</li>
+<li><b>Uncertain key labels:</b> São Paulo's strongest key match has a correlation of only 0.60. We compare the chroma directly instead of relying on that label alone.</li>
+<li><b>Changing pitch and speed:</b> Resampling changes both at once, so we use WSOLA afterward to bring the speed back to the intended tempo.</li>
+<li><b>Finding a good entry:</b> In São Paulo → We Found Love, the chosen entry falls mid-section and is 7.3 dB quieter than the exit. Energy and structure score 0.34 for that cut.</li>
+<li><b>Bass overlap:</b> The three pairs had 57–60% overlap before the bass handoff. For São Paulo → We Found Love, the reported overlap drops to about 0.1% afterward.</li>
+<li><b>Different meters:</b> Best Part (4/4) and Nobody Gets Me (6/8) share a tempo, but group their beats differently. The system doesn't account for meter yet.</li>
+</ul>
+
+<h2>Lessons learned</h2>
+<p>Getting the beats to match is only part of a transition. The tracks also have to work together in key and frequency, and the switch needs to happen at a reasonable point in both songs. A cut can do well on one of those things and still have an obvious weakness somewhere else.</p>
+<p>We also found that the highest score wasn't necessarily our favorite to listen to. Our team preferred Break It Off → Getaway Car over the higher-scoring Best Part → Nobody Gets Me. The score is useful for comparing the things we measured, but it doesn't capture every listening preference.</p>
+
+<h2>Future work</h2>
+<p>We'd like to test more song pairs and ask more people to rank the transitions, then compare their choices with the scores. That would give us a better idea of whether the current weights reflect what listeners hear.</p>
+<p>Right now, a score like 0.68 is useful for comparing candidates, but we don't have a tested scale that tells us whether it sounds good. We'd like to compare scores with listener ratings and plain crossfades, then use those results to see whether meaningful score ranges can be established. For now, the choice between a blend and a bridge depends on the tempo gap, not the overall score.</p>
+<p>We'd also like to account for meter, improve how we choose section boundaries and handle loudness differences, and look at ways to make the bridge cut smoother for tracks with larger tempo gaps.</p>
+<p>Listen to the examples and see their scores on the <a href="#results">Results</a> page.</p>
+</div>

@@ -1,19 +1,19 @@
 <!-- EDIT THIS FILE ONLY. Plain HTML. Patterns are in README.md. -->
-<h1>DSP Tools</h1><p class="lead">Each tool below is tied to the metric it helped us compute.</p>
+<h1>DSP Tools</h1><p class="lead">Here's where we used concepts from class and a few techniques we learned along the way.</p>
 <h2>From class</h2>
 <table><tr><th>Tool</th><th>Where we used it</th><th>Metric</th></tr>
-<tr><td>Sampling</td><td>Decode at 22,050 Hz, 23 ms frame steps, RMS loudness of 2048-sample windows.</td><td>Tempo, Energy</td></tr>
-<tr><td>Frequency domain (STFT, DFT)</td><td>4096-point Hann STFT is the base of every metric. A DFT of the onset signal is the tempogram. STFT power summed into 8 bands gives bass overlap. Spectral peaks feed the key step.</td><td>Tempo, Key, Spectrum</td></tr>
-<tr><td>Processing in a different basis</td><td>Chroma: change from thousands of frequency bins to 12 pitch classes, which makes two songs' harmony directly comparable.</td><td>Key</td></tr>
-<tr><td>Resampling</td><td>Pitch shift of song B by up to ±2 semitones.</td><td>Key</td></tr>
-<tr><td>Low-pass / high-pass filters, system properties</td><td>400 Hz 4th-order Butterworth splits bass from the rest. −3 dB at 400 Hz, 24 dB/octave. All poles are inside the unit circle (max |pole| = 0.957), so it is stable. Forward-backward filtering gives zero phase.</td><td>Spectrum</td></tr>
-<tr><td>Linear systems, convolution</td><td>Bass swap is a step convolved with a 250 ms boxcar. Cross-correlation of onset signals aligns the beats (−20 ms). Equal-power cos/sin crossfade.</td><td>Tempo, Spectrum</td></tr>
-<tr><td>Image processing</td><td>Self-similarity matrix and a 16×16 checkerboard kernel give the novelty curve that marks section changes.</td><td>Energy</td></tr></table>
+<tr><td>Sampling</td><td>We decode each song at 22,050 Hz and analyze it in steps of about 23 ms. For loudness, we calculate RMS over 2048-sample windows.</td><td>Tempo, Energy</td></tr>
+<tr><td>Frequency domain (STFT, DFT)</td><td>We use a 4096-point Hann-window STFT to examine frequency content. Its power helps us compare bass bands, and its peaks feed the key analysis. A DFT of the onset signal gives us the tempogram.</td><td>Tempo, Key, Spectrum</td></tr>
+<tr><td>Processing in a different basis</td><td>We group frequency peaks into 12 pitch classes, or chroma, so we can compare the notes in the two songs.</td><td>Key</td></tr>
+<tr><td>Resampling</td><td>When song B needs a pitch shift of up to two semitones, we use FFmpeg's resampling filters rather than implementing a resampler ourselves.</td><td>Key</td></tr>
+<tr><td>Low-pass / high-pass filters, system properties</td><td>A fourth-order Butterworth pair splits the bass from the rest at 400 Hz. Each filter is down 3 dB at the cutoff and rolls off at 24 dB per octave. Their poles are inside the unit circle (maximum magnitude 0.957), and forward-backward filtering removes the phase shift.</td><td>Spectrum</td></tr>
+<tr><td>Linear systems, convolution</td><td>We smooth the bass switch with a 250 ms boxcar, align beats using cross-correlation, and use sine and cosine curves for the equal-power fade. For São Paulo → We Found Love, the beat adjustment is −20 ms.</td><td>Tempo, Spectrum</td></tr>
+<tr><td>Image processing</td><td>We treat the self-similarity matrix like an image and slide a 16×16 checkerboard kernel along it. The resulting novelty curve helps locate section changes.</td><td>Energy</td></tr></table>
 <h2>Outside class</h2>
 <table><tr><th>Tool</th><th>Where we used it</th><th>Metric</th></tr>
-<tr><td>Spectral-flux onset detection</td><td>Spikes on every drum hit. Feeds the tempogram and beat alignment.</td><td>Tempo</td></tr>
-<tr><td>Comb-filter beat tracking</td><td>Finds beats, downbeats and 8-bar phrases, which are the allowed cut points.</td><td>Tempo, Energy</td></tr>
-<tr><td>Krumhansl–Schmuckler key templates</td><td>Names each song's key from 24 profiles.</td><td>Key</td></tr>
-<tr><td>Circular-shift correlation</td><td>Tests pitch shifts of B.</td><td>Key</td></tr>
-<tr><td>WSOLA time-stretching</td><td>Matches B's tempo to A without changing pitch.</td><td>Tempo, Key</td></tr>
-<tr><td>Weighted candidate search</td><td>Scores every exit/entry pair.</td><td>All</td></tr></table>
+<tr><td>Spectral-flux onset detection</td><td>Highlights note and drum onsets for the tempogram and beat alignment.</td><td>Tempo</td></tr>
+<tr><td>Comb-filter beat tracking</td><td>Estimates beats and downbeats, then groups them into eight-bar phrases where the system can cut.</td><td>Tempo, Energy</td></tr>
+<tr><td>Krumhansl–Schmuckler key templates</td><td>Compares each song's chroma with 24 major and minor key profiles.</td><td>Key</td></tr>
+<tr><td>Circular-shift correlation</td><td>Tests whether shifting song B's pitch improves its match with song A.</td><td>Key</td></tr>
+<tr><td>WSOLA time-stretching</td><td>We call FFmpeg's <code>atempo</code> filter to adjust song B's speed without changing its pitch; we did not implement WSOLA ourselves.</td><td>Tempo, Key</td></tr>
+<tr><td>Weighted candidate search</td><td>Scores the possible exit and entry pairs and selects the best one.</td><td>All</td></tr></table>

@@ -12,7 +12,7 @@ All files sit in one folder (the repo root). `app.js` has `FLAT = true` for this
 | Tempo owner | `analysis-tempo.html`, `updates-tempo.html` |
 | Spectrum owner | `analysis-spectrum.html`, `updates-spectrum.html` |
 | Energy / structure owner | `analysis-energy.html`, `updates-energy.html` |
-| Shared (agree before editing) | `home.html`, `analysis-intro.html`, `analysis-output.html`, `updates.html`, `updates-scoring.html`, `updates-transition.html`, `dsp.html`, `results.html` |
+| Shared (agree before editing) | `home.html`, `analysis-intro.html`, `analysis-output.html`, `updates.html`, `updates-scoring.html`, `updates-transition.html`, `dsp.html`, `results.html`, `conclusions.html`, `team.html` |
 
 Never edit `index.html`, `app.js` or `style.css` unless the team agrees. Put images in `figures/` and audio in `audio/`.
 

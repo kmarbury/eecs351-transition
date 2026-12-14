@@ -1,14 +1,18 @@
 <!-- EDIT THIS FILE ONLY. Plain HTML. Patterns are in README.md. -->
+<div class="results-page">
 <h1>Results</h1>
 <h2>Demos</h2>
-<div class="demo"><span class="pill">Score 0.85</span> <b>Best Part → Nobody Gets Me</b><br><small>Same tempo (150) and same key (D major). Exit 2:21, enter 0:39. No pitch shift, no stretch.</small><br><audio controls preload="none" src="./audio/best_part_to_nobody_gets_me.mp3"></audio></div>
-<div class="demo"><span class="pill">Score 0.70</span> <b>Break It Off → Getaway Car</b><br><small>171.5 vs 172 BPM, F♯ minor vs D major. Blend, −0.3% tempo change, exit 1:08, enter 1:19, 11.2 s fade.</small><br><audio controls preload="none" src="./audio/break_it_off_to_getaway_car.mp3"></audio></div>
-<div class="demo"><span class="pill">Score 0.68</span> <b>São Paulo → We Found Love</b><br><small>129 vs 128 BPM, +0.8% tempo, +2 semitones. Exit 3:29, enter 1:31, 14.9 s fade.</small><br><audio controls preload="none" src="./audio/sao_paulo_to_we_found_love.mp3"></audio></div>
+<div class="demo"><span class="pill">Score 0.85</span> <b>Best Part → Nobody Gets Me</b><br><small>Both tracks are at 150 BPM and in D major, so neither a pitch shift nor a tempo change was needed. Exit at 2:21; enter at 0:39.</small><br><audio controls preload="none" src="./audio/best_part_to_nobody_gets_me.mp3"></audio></div>
+<div class="demo"><span class="pill">Score 0.70</span> <b>Break It Off → Getaway Car</b><br><small>The tempos are close (171.5 and 172 BPM), but the keys differ: F♯ minor and D major. The system slows the second track by 0.3% and blends for 11.2 seconds. Exit at 1:08; enter at 1:19.</small><br><audio controls preload="none" src="./audio/break_it_off_to_getaway_car.mp3"></audio></div>
+<div class="demo"><span class="pill">Score 0.68</span> <b>São Paulo → We Found Love</b><br><small>At 129 and 128 BPM, these tracks need only a 0.8% speed adjustment. We Found Love is also shifted up two semitones. Exit at 3:29; enter at 1:31, with a 14.9-second fade.</small><br><audio controls preload="none" src="./audio/sao_paulo_to_we_found_love.mp3"></audio></div>
+<h2>How the scores compared to listening</h2>
+<p>When we listened to the transitions, we preferred Break It Off → Getaway Car over Best Part → Nobody Gets Me, even though the system ranked them the other way around: 0.70 versus 0.85. The higher-scoring pair has matching tempo and key, but those measurements didn't make it our favorite to listen to.</p>
+<p>That difference points to a limit of our scoring system. It measures four things we thought would matter, but it doesn't capture every part of how a transition feels. For example, Best Part and Nobody Gets Me have different meters, which we don't currently score. Listening is subjective too, and our team's preference may not match someone else's. A larger listening test would be needed to see how often the scores agree with listeners.</p>
 <h2>When tempos are close</h2>
-<p>All three real pairs are within 1% in tempo, so the system blends them over 8 bars. The tempogram peaks fall inside the ±8% zone, the stretch is tiny (−0.3% to +0.8%), and the beat cross-correlation lands within 20 ms. In our São Paulo plots, the cross-correlation peak is 6× the median and the drums lock cleanly.</p>
+<p>All three pairs above are within 1% in tempo, so the system blends each one over eight bars. The adjustments range from slowing a track by 0.3% to speeding one up by 0.8%. For São Paulo → We Found Love, cross-correlation suggests moving the second track by −20 ms to line up the beats; the peak is six times the median.</p>
 <figure class="fig"><img src="./figures/tempo_tempogram.png" alt="Tempogram of São Paulo (129 BPM) and We Found Love (128 BPM)"><figcaption>Both tempogram peaks fall inside the ±8% stretch zone</figcaption></figure><figure class="fig"><img src="figures/output_cross_correlation.png" alt="Beat alignment peak at −20 ms"><figcaption>Beat alignment peak at −20 ms</figcaption></figure>
 <h2>When tempos are far apart</h2>
-<p>Don't Start Now (124 BPM) vs Levitating (103 BPM) is a 17% gap. Stretching song B that much would sound artificial, so the tempo score is 0 and the system switches to a short 8 s bridge cut with no stretching and no beat alignment. The songs never overlap long enough to clash, but it is a cut and not a blend.</p>
+<p>We also tried Don't Start Now at 124 BPM against Levitating at 103 BPM. Their 17% gap is more than the system's 8% limit, so it gives the pair a tempo score of 0 and uses a short eight-second bridge cut instead. It doesn't stretch the second track or try to align the beats in this mode.</p>
 <figure class="fig"><img src="./figures/tempogram_far_apart.png" alt="Tempogram of Don't Start Now (124 BPM) and Levitating (103 BPM)"><figcaption>Levitating's peak (103 BPM) falls outside the ±8% stretch zone around Don't Start Now (124 BPM)</figcaption></figure>
 <h3>Blend vs bridge</h3>
 <table><tr><th></th><th>Blend (gap up to 8%)</th><th>Bridge (gap over 8%)</th></tr>
@@ -17,11 +21,6 @@
 <tr><td>Tempogram</td><td>Both main peaks inside the green zone</td><td>Song B's main peak outside the green zone</td></tr>
 <tr><td>Beat alignment</td><td>Song B stretched, then shifted to the cross-correlation peak</td><td>Skipped, so there is no alignment plot</td></tr>
 <tr><td>Transition</td><td>8-bar fade (14.9 s)</td><td>Short 8 s cut</td></tr></table>
-<div class="demo"><span class="pill">Bridge mode</span> <b>Don't Start Now → Levitating</b><br><small>124 vs 103 BPM, 17% gap. Short 8 s bridge cut, no stretching, no beat alignment.</small><br><audio controls preload="none" src="./audio/dont_start_now_to_levitating.mp3"></audio></div>
-<h2>Challenges</h2>
-<ul><li><b>Uncertain key labels.</b> São Paulo's key reads at only r = 0.60, so we compare raw chroma and do not depend on the label.</li>
-<li><b>Pitch shift without wrecking the beat.</b> Resampling shifts pitch and speed together, so we chain WSOLA to restore the tempo.</li>
-<li><b>Entry point mid-section.</b> The best harmonic fit for São Paulo → We Found Love lands mid-section with a 7.3 dB loudness step, giving energy/structure only 0.34.</li>
-<li><b>Bass clash.</b> Overlap of 57–60% in every pair, solved by the bass swap (down to about 0.1%).</li>
-<li><b>Meter.</b> Best Part (4/4) and Nobody Gets Me (6/8) have the same beat speed but group beats differently. Our system does not score meter yet.</li></ul>
-<div class="todo"><b>Teammate section: Everyone</b><ul><li>Add challenges from your own metric.</li><li>Add lessons learned and future work.</li></ul></div>
+<div class="demo"><span class="pill">Bridge mode</span> <b>Don't Start Now → Levitating</b><br><small>A 17% tempo gap leads to an eight-second bridge cut without stretching or beat alignment.</small><br><audio controls preload="none" src="./audio/dont_start_now_to_levitating.mp3"></audio></div>
+<p>For the challenges we ran into and what we'd try next, see <a href="#conclusions">Conclusions</a>.</p>
+</div>

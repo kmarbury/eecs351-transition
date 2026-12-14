@@ -1,38 +1,51 @@
 <!-- Spectrum owner: edit this file only. -->
 <h1>Metric 3: Spectrum</h1>
-<p class="lead">Weight 0.20. Even when the beats line up, two strong basslines can make a transition sound muddy. We score how much bass overlap is left after filtering. Spectrum gets less weight than tempo or key because we can control the bass separately in the mix.</p>
+<p class="lead">Weight 0.20. Even when the beats line up, two basslines playing together can make a transition sound muddy. This metric measures the overlap left after the bass handoff.</p>
 
-<h2>Measure the overlap</h2>
-<figure class="fig">
-  <img src="figures/spectrum_frequency_domain_STFT_power_summer.png" alt="Share of each song's energy across eight frequency bands">
-  <figcaption>Frequency-band energy before filtering</figcaption>
-</figure>
-<p>We summed STFT power into eight bands and compared the first three, below 250 Hz. The songs peak in different bass bands, but both bring enough low end to compete in a plain crossfade.</p>
+<h2>Why spectrum matters</h2>
+<p>Kick drums and basslines can compete for the same low frequencies during a fade. We give spectrum less weight than tempo or key because we can filter the bass separately and pass it from one song to the other.</p>
 
-<h2>Split the bass from the rest</h2>
-<figure class="fig">
-  <img src="figures/spectrum_system_properties_filters.png" alt="Magnitude and phase of the low-pass and high-pass filters">
-  <figcaption>400 Hz Butterworth split: one pass versus forward and backward</figcaption>
-</figure>
-<p>We used a fourth-order Butterworth pair with a 400 Hz design cutoff. The dashed curves show the result of filtering forward and backward: a sharper split without a phase shift. The 250 Hz band limit measures overlap; the 400 Hz cutoff is what we used to split the audio.</p>
+<h2>Step by step</h2>
+<ol>
+<li><b>Measure frequency energy.</b> Sum STFT power into eight frequency bands for each song.</li>
+<li><b>Check the overlap.</b> Compare the first three bands, below 250 Hz, to measure how much bass energy the songs share.</li>
+<li><b>Split the audio.</b> Use fourth-order low-pass and high-pass Butterworth filters with a 400 Hz cutoff. Filtering forward and backward gives a sharper split without a phase shift.</li>
+<li><b>Hand off the bass.</b> Transfer the low end from song A to song B at the midpoint using a 250 ms ramp. The rest of the audio fades over the full transition.</li>
+<li><b>Score the result.</b> Measure the bass overlap left after filtering; less overlap gives a higher spectrum score.</li>
+</ol>
 
-<figure class="fig">
-  <img src="figures/spectrum_system_properties_pole_zero_plot.png" alt="Four filter poles inside the unit circle">
-  <figcaption>Stability check for the two filters</figcaption>
-</figure>
-<p>Both filters share the same four poles, and all are inside the unit circle. That tells us the individual filters are stable.</p>
+<h2>The spectrum score</h2>
+<p>We measure frequency-band power from the STFT, then score the bass overlap left after filtering. In pseudocode:</p>
+<pre><code>power_A = abs(STFT(song_A)) ** 2
+power_B = abs(STFT(song_B)) ** 2
 
-<figure class="fig">
-  <img src="figures/spectrum_linear_system_response.png" alt="Low-pass impulse and step responses">
-  <figcaption>How quickly the low-pass response settles</figcaption>
-</figure>
-<p>The impulse dies out within a few milliseconds, and the step settles near 1 after a small overshoot. This checks for ringing that the frequency-response plot doesn't show directly.</p>
+for band in 8_frequency_bands:
+    energy_A[band] = sum(power_A in band)
+    energy_B[band] = sum(power_B in band)
 
-<h2>Hand off the bass</h2>
-<figure class="fig">
-  <img src="figures/spectrum_gain_crossfade.png" alt="Bass handoff ramp above the longer equal-power crossfade">
-  <figcaption>Short bass handoff, longer crossfade for the remaining frequencies</figcaption>
-</figure>
-<p>The top plot shows the outgoing bass dropping as the incoming bass takes over. We used a 250 ms ramp at the midpoint instead of a hard switch that could click. The remaining frequencies keep fading across the full 14.9 seconds, as shown in the bottom plot.</p>
+# The first three bands cover frequencies below 250 Hz.
+overlap_before = bass_overlap(energy_A[:3], energy_B[:3])
+overlap_after  = bass_overlap_after_filtering(song_A, song_B)
+s_spectrum = 1 - overlap_after
+points = 0.20 * s_spectrum</code></pre>
+<p>The overlap measurement uses bands below 250 Hz; the filters use a separate 400 Hz cutoff. Less bass overlap after filtering gives a higher score, up to 0.20 points.</p>
 
-<p><b>Result.</b> For São Paulo → We Found Love, the reported bass overlap went from about 60% to about 0.1%, earning 0.20 out of 0.20 after rounding. See <a href="#analysis">Analysis</a> for the detailed plot walkthrough.</p>
+<h2>Building the bass handoff</h2>
+<p>During a blend, the two songs are split into low and high frequencies. The bass changes hands near the midpoint while the full mix follows an equal-power fade:</p>
+<pre><code>lowpass  = butterworth(order=4, cutoff=400, type="lowpass")
+highpass = butterworth(order=4, cutoff=400, type="highpass")
+
+low_A  = filter_forward_backward(lowpass, song_A)
+high_A = filter_forward_backward(highpass, song_A)
+low_B  = filter_forward_backward(lowpass, song_B)
+high_B = filter_forward_backward(highpass, song_B)
+
+# t runs from 0 to 1 over the fade.
+gain_A = cos(pi * t / 2)
+gain_B = sin(pi * t / 2)
+bass_B = ramp_at_midpoint(duration_ms=250)
+bass_A = 1 - bass_B
+
+mix = gain_A * (high_A + bass_A * low_A)
+    + gain_B * (high_B + bass_B * low_B)</code></pre>
+<p>The ramp avoids a hard bass switch that could click. Forward-backward filtering sharpens the split without a phase shift. We also check the filter poles and responses for stability and ringing; those plots and the example handoff are in <a href="#analysis">Analysis</a>.</p>
